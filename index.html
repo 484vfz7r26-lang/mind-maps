@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>My mind maps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e6e2db">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mind maps">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="home">
+    <header class="homehead">
+      <h1>My mind maps</h1>
+      <label class="searchbox"><span class="sr">Search all maps</span><input id="search" type="search" placeholder="Search every map" autocomplete="off" autocapitalize="off"></label>
+      <div class="row"><button id="importBtn" class="primary">Import map</button><button id="backupBtn">Back up everything</button><button id="homeMore">More</button></div>
+    </header>
+    <div id="notices"></div>
+    <div id="results" hidden></div>
+    <div id="library"></div>
+  </section>
+  <section id="mapview" hidden>
+    <header class="bar">
+      <button id="backBtn">‹ Maps</button>
+      <h2 id="mapTitle"></h2>
+      <div class="row zoom"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="fitBtn">Fit to screen</button></div>
+      <div class="row viewonly"><button id="copyBtn">Copy to AI</button><button id="editBtn">Edit</button><button id="mapMore">More</button></div>
+      <div class="row editonly"><button id="undoBtn">Undo</button><button id="redoBtn">Redo</button><button id="addBoxBtn">Add box</button><button id="doneBtn" class="primary">Done</button></div>
+    </header>
+    <div id="work">
+      <div id="viewport" tabindex="-1"><div id="world"><svg id="lines" aria-hidden="true"></svg><div id="boxes"></div></div>
+        <div id="hint" role="status" hidden></div>
+      </div>
+      <aside id="panel" hidden></aside>
+    </div>
+  </section>
+</div>
+<div id="sheet" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<input id="file" type="file" hidden>
+<script src="core.js"></script>
+<script src="store.js"></script>
+<script src="prompt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
