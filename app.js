@@ -136,10 +136,12 @@
     for (const p of text.split(/(https?:\/\/[^\s]+)/)) d.append(/^https?:/.test(p) ? el('a', { href: p, target: '_blank', rel: 'noopener noreferrer' }, p.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60)) : p);
     return d;
   }
+  // The highlighter matches the colour of the map's title.
+  const HIGHLIGHT = { blue: '#b3c3ec', red: '#f6b09c', purple: '#d3bdf0', orange: '#f7cf8f', green: '#b5dfae', pink: '#f7b6cf' };
   function boxEl(b) {
     const open = S.open.has(b.id) && b.detail && !S.edit, lines = b.text.split('\n'), tri = b.shape === 'triangle' && lines.length === 3 && !open && lines.every(l => C.plain(l).length < 30);
     const d = el('div', { class: `box ${b.shape === 'triangle' ? (tri ? 'triangle' : 'outline') : b.shape} ${b.ao}${b.added ? ' added' : ''}${open ? ' open' : ''}${S.sel && S.sel.box === b.id ? ' sel' : ''}` });
-    d.dataset.id = b.id; d.style.color = C.COLOURS[b.colour]; if (b.w && !tri) { d.style.width = Math.max(b.w, open ? 260 : 0) + 'px'; d.style.maxWidth = 'none'; }
+    d.dataset.id = b.id; d.style.color = C.COLOURS[b.colour]; const top = S.map.boxes.find(x => x.shape === 'title'), hi = top && HIGHLIGHT[top.colour]; if (hi) d.style.setProperty('--teal', hi); if (b.w && !tri) { d.style.width = Math.max(b.w, open ? 260 : 0) + 'px'; d.style.maxWidth = 'none'; }
     if (tri) {
       d.innerHTML = '<svg viewBox="0 0 230 186"><path d="M115 3L227 183H3ZM59 96H171M115 96V183"/></svg>';
       lines.forEach((l, i) => d.append(el('div', { class: 'p p' + i }, el('span', {}, rich(l)))));

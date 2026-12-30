@@ -9,10 +9,10 @@ After I confirm, reply with one JSON file (a downloadable .json file if you can,
 
 RULES
 - Keep my wording, order and structure. Fix only spelling and grammar. Never change facts without asking me.
-- Copy every arrow exactly: same start, end and direction. Don't add or remove any.
+- Copy every arrow exactly: same start, end and direction. Don't remove any, and tell me about any you add.
 - AO2: "ao":"for" with "colour":"green" for strengths; "ao":"against" with "colour":"pink" for weaknesses. For AO1 use "ao":"ao1" and the pen colour I used.
 - Extra detail on MY OWN point goes in that box's "detail" with "detailSource".
-- A DIFFERENT scholar goes in a new box with "added":true and a "source". Don't add an arrow to it; place it near the point it relates to.
+- A DIFFERENT scholar goes in a new box with "added":true and a "source". Join it with one arrow from the point it answers.
 - I'm aiming for an A/A*. Additions should mostly help evaluation (AO2): a strong criticism, or a reply to one.
 - I find quotes hard to remember. Write additions in plain words and prefer a scholar's own analogy or example. Quote only a few key words, if any. Keep the quotes I wrote myself.
 - Only add something if you have opened and checked a real source: author, title, and page or link. Never invent a source or quote. If you can't check it, leave it out.
@@ -32,7 +32,7 @@ FORMAT
 }
 - x and y: the CENTRE of the box on my page, treating the page as about 1900 wide (left 0, top 0). w: the box's width on the same scale.
 - text: **double stars** round highlighted words, __double underscores__ round underlined words, \\n for a new line.
-- colour: black, teal, green, pink, blue, purple, red or orange.
+- colour: black, teal, green, pink, blue, purple, red or orange. Give the title box my highlighter colour: every highlight on the map then matches it.
 - ao: ao1, for, against or none (use none for the main title).
 - shape: title (main title only), text, outline (I drew a box round it) or triangle (exactly 3 lines: top, bottom left, bottom right).
 - direction: forward, back, both or none (a line with no arrowhead).
